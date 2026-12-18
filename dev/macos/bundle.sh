@@ -1,5 +1,5 @@
 #!/usr/bin/env sh
-# Jellyfin Desktop - macOS bundling script
+# Jellyfin Desktop TV - macOS bundling script
 # Run build.sh first
 set -eu
 
@@ -26,14 +26,14 @@ codesign --force --deep -s - "${APP_BUNDLE}"
 echo "Creating DMG..."
 VERSION="$(cat "${PROJECT_ROOT}/VERSION")"
 ARCH="$(uname -m)"
-DMG_NAME="jellyfin-desktop-${ARCH}.dmg"
+DMG_NAME="jellyfin-desktoptv-${ARCH}.dmg"
 rm -f "${DMG_NAME}"
 create-dmg \
-    --volname "Jellyfin Desktop v${VERSION}" \
+    --volname "Jellyfin Desktop TV v${VERSION}" \
     --no-internet-enable \
     --window-size 500 300 \
     --icon-size 100 \
-    --icon "Jellyfin Desktop.app" 125 150 \
+    --icon "Jellyfin Desktop TV.app" 125 150 \
     --app-drop-link 375 150 \
     "${DMG_NAME}" "${APP_BUNDLE}"
 

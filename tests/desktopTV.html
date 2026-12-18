@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Open in a browser to run against the bundled scripts without a Jellyfin server. -->
+<html class="layout-tv" lang="en">
+<meta charset="utf-8">
+<title>Desktop TV navigation tests</title>
+<link rel="stylesheet" href="../native/desktopTV.css">
+<header class="skinHeader noHomeButtonHeader">
+    <div class="headerTop">
+        <button class="headerButton headerSearchButton">Search</button>
+        <button class="headerButton headerUserButton">User</button>
+    </div>
+</header>
+<div id="indexPage">
+    <div class="tabContent is-active">
+        <div class="itemsContainer">
+            <button class="card" data-id="1">Films</button>
+            <button class="card" data-id="2">Series</button>
+        </div>
+        <div class="itemsContainer" hidden><button class="card">Hidden</button></div>
+        <div class="itemsContainer">
+            <button class="card" data-id="3">First</button>
+            <button class="card" data-id="4">Second</button>
+        </div>
+    </div>
+</div>
+<button id="playback">Playback</button>
+<output id="result">Tests incomplete</output>
+<script src="../native/desktopTV.js"></script>
+<script>
+    window.jmpInfo = { tvStyles: '' };
+    const tv = new DesktopTV({
+        on: (el, listener) => el.addEventListener('command', listener),
+        off: (el, listener) => el.removeEventListener('command', listener)
+    });
+    const result = document.querySelector('#result');
+    function move(command, expected, consume = true) {
+        const event = new CustomEvent('command', { bubbles: true, cancelable: true, detail: { command } });
+        document.activeElement.dispatchEvent(event);
+        const active = document.activeElement;
+        if (event.defaultPrevented !== consume || (active.title || active.textContent) !== expected) {
+            result.textContent = 'Failed moving ' + command + ' to ' + expected;
+            throw new Error(result.textContent);
+        }
+    }
+    const first = document.querySelector('.card');
+    first.focus();
+    move('right', 'Series');
+    move('right', 'Series');
+    move('down', 'First');
+    move('right', 'Second');
+    move('up', 'Series');
+    move('up', 'Search');
+    move('right', 'Client Settings');
+    move('down', 'Series');
+    const second = document.querySelector('[data-id="4"]');
+    second.parentNode.prepend(second.cloneNode(true));
+    second.remove();
+    move('down', 'Second');
+    move('back', 'Films');
+    move('back', 'Films', false);
+    move('select', 'Films', false);
+    document.querySelector('#playback').focus();
+    move('right', 'Playback', false);
+    first.focus();
+    document.documentElement.classList.remove('layout-tv');
+    move('right', 'Films', false);
+    tv.destroy();
+    result.textContent = 'All navigation tests passed';
+</script>
+</html>

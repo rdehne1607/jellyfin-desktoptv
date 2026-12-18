@@ -1,5 +1,5 @@
 @echo off
-REM Jellyfin Desktop - Windows build script
+REM Jellyfin Desktop TV - Windows build script
 REM Run setup.bat first to install dependencies
 
 setlocal enabledelayedexpansion
@@ -67,7 +67,7 @@ cmake -GNinja ^
     -DQTROOT=%QTROOT% ^
     -DMPV_INCLUDE_DIR="%DEPS_CMAKE%/mpv/include" ^
     -DMPV_LIBRARY="%DEPS_CMAKE%/mpv/libmpv-2.dll.lib" ^
-    -DCHECK_FOR_UPDATES=ON ^
+    -DCHECK_FOR_UPDATES=OFF ^
     -DUSE_STATIC_MPVQT=ON ^
     "%PROJECT_ROOT%"
 if errorlevel 1 (

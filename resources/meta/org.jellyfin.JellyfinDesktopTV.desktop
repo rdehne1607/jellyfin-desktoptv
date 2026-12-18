@@ -1,0 +1,28 @@
+[Desktop Entry]
+Version=1.0
+Name=Jellyfin Desktop TV
+Comment=Jellyfin client for home theatre PCs
+Exec=jellyfin-desktoptv
+Icon=org.jellyfin.JellyfinDesktopTV
+Terminal=false
+Type=Application
+StartupWMClass=org.jellyfin.JellyfinDesktopTV
+Categories=AudioVideo;Video;Player;TV;
+
+Actions=DesktopF;DesktopW;TVF;TVW
+
+[Desktop Action DesktopF]
+Name=Desktop [Fullscreen]
+Exec=jellyfin-desktoptv --fullscreen --desktop
+
+[Desktop Action DesktopW]
+Name=Desktop [Windowed]
+Exec=jellyfin-desktoptv --windowed --desktop
+
+[Desktop Action TVF]
+Name=TV [Fullscreen]
+Exec=jellyfin-desktoptv --fullscreen --tv
+
+[Desktop Action TVW]
+Name=TV [Windowed]
+Exec=jellyfin-desktoptv --windowed --tv

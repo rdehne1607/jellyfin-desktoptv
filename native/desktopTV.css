@@ -1,0 +1,225 @@
+/* Desktop TV. Only the TV layout gets these overrides. The server may serve
+   other layouts (e.g. an explicit user preference) from the same origin. */
+.desktopTVSettings {
+    display: none !important;
+}
+
+html.layout-tv {
+    --tv-gutter: 5vw;
+    --tv-accent: #00a4dc;
+    --tv-focus: #73dcff;
+    font-size: clamp(16px, min(1.52vw, 2.85vh), 42px);
+}
+
+.layout-tv .skinHeader.noHomeButtonHeader {
+    background: transparent;
+    backdrop-filter: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+.layout-tv .noHomeButtonHeader .headerTop {
+    padding: 1.15em var(--tv-gutter) 0.95em;
+}
+
+.layout-tv .noHomeButtonHeader .pageTitleWithLogo {
+    margin: 0;
+    width: 9.3em;
+    height: 2.85em;
+    background-position: center left;
+}
+
+.layout-tv .noHomeButtonHeader .headerRight {
+    gap: 0.4em;
+    padding: 0;
+}
+
+.layout-tv .noHomeButtonHeader .desktopTVSettings {
+    display: inline-flex !important;
+}
+
+.layout-tv .noHomeButtonHeader .currentTimeText {
+    margin-inline-start: 0.85em;
+    font-variant-numeric: tabular-nums;
+    font-size: 1.22em;
+    font-weight: 400;
+}
+
+.layout-tv .skinHeader .headerButton:focus,
+.layout-tv .skinHeader .emby-tab-button:focus,
+.layout-tv .homeLibraryButton:focus,
+.layout-tv .desktopTVDialog button:focus {
+    background: #f5f9ff !important;
+    color: #10151c !important;
+    outline: 0.12em solid var(--tv-focus);
+    transform: scale(1.06);
+}
+
+@media (min-width: 64em) and (orientation: landscape) {
+    /* Leave vertical space for another shelf, including at 720p. */
+    .layout-tv .noHomeButtonHeader .headerTabs {
+        position: absolute;
+        inset-inline-start: 24%;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 35%;
+        margin: 0;
+        font-size: 0.92em;
+    }
+}
+
+.layout-tv .noHomeButtonHeader .emby-tab-button {
+    border-radius: 2em;
+    padding: 0.6em 1.25em;
+    text-transform: none;
+}
+
+.layout-tv .noHomeButtonHeader .emby-tab-button-active:not(:focus) {
+    background: #ffffff18;
+    color: #fff;
+}
+
+.layout-tv #indexPage {
+    padding-top: 0.35em;
+    color: #f4f5fa;
+}
+
+.layout-tv #indexPage .verticalSection {
+    margin-bottom: 1.45em;
+}
+
+.layout-tv #indexPage .sectionTitle {
+    font-size: 1.32em;
+    line-height: 1.25;
+    font-weight: 500;
+    color: #f4f5fa;
+}
+
+.layout-tv #indexPage .sectionTitleContainer-cards,
+.layout-tv #indexPage :not(.sectionTitleContainer-cards) > .sectionTitle-cards {
+    margin-top: 0;
+    margin-bottom: 0.45em;
+    padding-inline-start: var(--tv-gutter);
+}
+
+.layout-tv #indexPage .itemsContainer {
+    padding-inline: calc(var(--tv-gutter) - 0.38em);
+}
+
+.layout-tv #indexPage .overflowBackdropCard {
+    width: 23vw;
+}
+
+.layout-tv #indexPage .overflowBackdropCard[data-type="CollectionFolder"],
+.layout-tv #indexPage .overflowBackdropCard[data-type="UserView"] {
+    width: 30vw;
+}
+
+.layout-tv #indexPage .overflowPortraitCard {
+    width: 14vw;
+}
+
+.layout-tv #indexPage .overflowSquareCard {
+    width: 17vw;
+}
+
+.layout-tv #indexPage .card > .cardBox {
+    margin: 0.44em 0.38em;
+}
+
+.layout-tv #indexPage .cardScalable,
+.layout-tv #indexPage .cardImageContainer {
+    border-radius: 0.35em;
+    border-width: 0;
+}
+
+.layout-tv #indexPage .cardScalable {
+    background: #20252c;
+}
+
+.layout-tv #indexPage .cardText {
+    text-align: start;
+    padding-inline: 0.15em;
+    line-height: 1.38;
+    font-size: 0.96em;
+}
+
+.layout-tv #indexPage .card:focus > .cardBox {
+    transform: scale(1.035);
+    color: white;
+}
+
+.layout-tv .card:focus .cardScalable {
+    box-shadow: 0 0 0 0.15em white, 0 0 0 0.25em var(--tv-accent), 0 0.45em 1.2em #0009;
+}
+
+.layout-tv #indexPage .card:focus .cardText:first-of-type {
+    font-weight: 600;
+}
+
+.layout-tv #indexPage .itemProgressBar {
+    height: 0.26em;
+}
+
+.layout-tv #indexPage .itemProgressBarForeground {
+    background-color: var(--tv-accent);
+}
+
+/* Keep the server's backdrop, artwork, metadata, track pickers and actions. */
+.layout-tv #itemDetailPage .detailPagePrimaryContainer {
+    padding-block: 3vh 2vh;
+    background: linear-gradient(100deg, #080d14cf, #080d1499 64%, transparent);
+}
+
+.layout-tv #itemDetailPage .detailRibbon {
+    background: none;
+}
+
+.layout-tv #itemDetailPage .mainDetailButtons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-block: 1em;
+}
+
+.layout-tv #itemDetailPage .detailButton {
+    margin: 0;
+    padding: 0.6em 1.25em;
+    border-radius: 0.3em;
+    background: #ffffff26;
+    color: #fff;
+}
+
+.layout-tv #itemDetailPage .detailButton:focus {
+    color: #fff;
+    background: var(--tv-accent);
+    outline: 0.12em solid white;
+    transform: scale(1.08);
+}
+
+.layout-tv #itemDetailPage .detailButton:focus::after {
+    content: attr(title);
+    margin-inline-start: 0.4em;
+    font-size: 0.85em;
+}
+
+.layout-tv .desktopTVDialog :is(input, select):focus {
+    outline: 0.15em solid var(--tv-focus);
+}
+
+@media (max-aspect-ratio: 4/3) {
+    .layout-tv #indexPage .card.overflowBackdropCard {
+        width: 43vw;
+    }
+    .layout-tv #indexPage .card.overflowPortraitCard {
+        width: 21vw;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .layout-tv #indexPage .card > .cardBox,
+    .layout-tv #itemDetailPage .detailButton {
+        transform: none !important;
+        transition: none !important;
+    }
+}

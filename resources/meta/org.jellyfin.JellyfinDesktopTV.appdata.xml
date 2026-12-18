@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>org.jellyfin.JellyfinDesktopTV</id>
+  <name>Jellyfin Desktop TV</name>
+  <summary>Browse and play Jellyfin media on your TV</summary>
+  <developer id="org.jellyfin.JellyfinDesktopTV">
+    <name>Desktop TV contributors</name>
+  </developer>
+  <project_license>GPL-2.0</project_license>
+  <metadata_license>CC0-1.0</metadata_license>
+  <supports>
+    <control>keyboard</control>
+    <control>pointing</control>
+    <control>touch</control>
+    <control>gamepad</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">360</display_length>
+  </requires>
+  <description>
+    <p>A community fork of Jellyfin Desktop for a TV and remote control.
+    Browse your Jellyfin libraries, continue watching and play media with mpv.</p>
+  </description>
+  <provides>
+    <binary>jellyfin-desktoptv</binary>
+  </provides>
+  <launchable type="desktop-id">org.jellyfin.JellyfinDesktopTV.desktop</launchable>
+</component>

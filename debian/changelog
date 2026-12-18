@@ -1,4 +1,4 @@
-jellyfin-desktop (2.0.0-1) unstable; urgency=medium
+jellyfin-desktoptv (2.0.0-1) unstable; urgency=medium
 
   * Rename to Jellyfin Desktop
   * Change launcher/taskbar/dock name to "Jellyfin"

@@ -119,7 +119,7 @@ void Log::Init()
   // Create unique log file for this instance
   QString logDir = getLogDir();
   QDir().mkpath(logDir);
-  tempLogPath = QString("%1/jellyfin-desktop-%2.log")
+  tempLogPath = QString("%1/jellyfin-desktoptv-%2.log")
                     .arg(logDir, QUuid::createUuid().toString(QUuid::Id128));
 
   logFile = new QFile(tempLogPath);

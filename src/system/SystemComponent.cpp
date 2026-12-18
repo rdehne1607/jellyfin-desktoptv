@@ -7,6 +7,7 @@
 #include <QDesktopServices>
 #include <QDir>
 #include <QFile>
+#include <QJsonArray>
 #include <QJsonObject>
 #include <QJsonDocument>
 #include <QNetworkRequest>
@@ -61,6 +62,7 @@ QMap<SystemComponent::PlatformArch, QString> g_platformArchNames = {
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 SystemComponent::SystemComponent(QObject* parent) : ComponentBase(parent), m_platformType(platformTypeUnknown), m_platformArch(platformArchUnknown), m_doLogMessages(false), m_scale(1), m_connectivityCheckReply(nullptr), m_resolveUrlReply(nullptr)
 {
+  connect(&m_discovery, &ServerDiscovery::finished, this, &SystemComponent::serverDiscoveryFinished);
   m_connectivityRetryTimer = new QTimer(this);
   m_connectivityRetryTimer->setSingleShot(true);
   connect(m_connectivityRetryTimer, &QTimer::timeout, [this]() {
@@ -338,6 +340,11 @@ void SystemComponent::resolveUrl(const QString& url, std::function<void(const QS
 }
 
 ///////////////////////////////////////////////////////////////////////////////////////////////////
+void SystemComponent::discoverServers()
+{
+  m_discovery.start(ServerDiscovery::destinations());
+}
+
 void SystemComponent::checkServerConnectivity(QString url)
 {
   // A different URL starts a new attempt sequence with a fresh deadline.
@@ -500,7 +507,7 @@ QString SystemComponent::getUserAgent()
   QString kernel = QSysInfo::kernelType();
   kernel[0] = kernel[0].toUpper();
   QString chromeVersion = QString(qWebEngineChromiumVersion()).split('.').first() + ".0.0.0";
-  QString userAgent = QString("JellyfinDesktop/%1 (%2; %3) Chrome/%4")
+  QString userAgent = QString("JellyfinDesktopTV/%1 (%2; %3) Chrome/%4")
     .arg(Version::GetVersionString())
     .arg(kernel)
     .arg(getPlatformArchString())
@@ -670,6 +677,13 @@ QString SystemComponent::getNativeShellScript()
   };
 
   cachedScript = jmpInfoDeclaration;
+  if (defaultMode == "tv") {
+    const auto css = loadScript(":/web-client/extension/desktopTV.css");
+    // Encode as a JS string literal, including any quotes and line breaks.
+    const auto styles = QJsonDocument(QJsonArray{css}).toJson(QJsonDocument::Compact);
+    cachedScript += "window.jmpInfo.tvStyles = " + QString::fromUtf8(styles) + "[0];\n";
+    cachedScript += loadScript(":/web-client/extension/desktopTV.js") + "\n";
+  }
   for (const QString& scriptPath : scriptPaths) {
     cachedScript += loadScript(scriptPath) + "\n";
   }

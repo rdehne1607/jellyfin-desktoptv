@@ -229,7 +229,7 @@ static void writeJson(const QString& filename, const QJsonObject& data, bool pre
 /////////////////////////////////////////////////////////////////////////////////////////
 QVariant SettingsComponent::readPreinitValue(const QString& sectionID, const QString& key)
 {
-  QString path = ProfileManager::activeProfile().dataDir("jellyfin-desktop.conf");
+  QString path = ProfileManager::activeProfile().dataDir("jellyfin-desktoptv.conf");
   if (path.isEmpty())
     return QVariant();
   QJsonObject json = loadJson(path);
@@ -246,7 +246,7 @@ void SettingsComponent::load()
     return;
   }
 
-  loadConf(ProfileManager::activeProfile().dataDir("jellyfin-desktop.conf"), false);
+  loadConf(ProfileManager::activeProfile().dataDir("jellyfin-desktoptv.conf"), false);
   loadConf(ProfileManager::activeProfile().dataDir("storage.json"), true);
 }
 
@@ -307,7 +307,7 @@ void SettingsComponent::loadConf(const QString& path, bool storage)
 ///////////////////////////////////////////////////////////////////////////////////////////////////
 void SettingsComponent::saveSettings()
 {
-  QString path = ProfileManager::activeProfile().dataDir("jellyfin-desktop.conf");
+  QString path = ProfileManager::activeProfile().dataDir("jellyfin-desktoptv.conf");
   if (path.isEmpty())
   {
     qWarning() << "No active profile, cannot save settings";
@@ -728,11 +728,11 @@ bool SettingsComponent::componentInitialize()
 /////////////////////////////////////////////////////////////////////////////////////////
 bool SettingsComponent::resetAndSaveOldConfiguration()
 {
-  QString path = ProfileManager::activeProfile().dataDir("jellyfin-desktop.conf");
+  QString path = ProfileManager::activeProfile().dataDir("jellyfin-desktoptv.conf");
   if (path.isEmpty())
     return false;
   QFile settingsFile(path);
-  return settingsFile.rename(ProfileManager::activeProfile().dataDir("jellyfin-desktop.conf.old"));
+  return settingsFile.rename(ProfileManager::activeProfile().dataDir("jellyfin-desktoptv.conf.old"));
 }
 
 /////////////////////////////////////////////////////////////////////////////////////////
@@ -776,7 +776,7 @@ QString SettingsComponent::getClientName()
   QString name;
   name = SettingsComponent::Get().value(SETTINGS_SECTION_SYSTEM, "systemname").toString();
 
-  if (name.compare("JellyfinDesktop") == 0) {
+  if (name.compare("JellyfinDesktopTV") == 0) {
     name = Utils::ComputerName();
   }
 
@@ -853,10 +853,11 @@ void SettingsComponent::setCommandLineValues(const QStringList& values)
       setValue(SETTINGS_SECTION_MAIN, "fullscreen", true);
     else if (value == "windowed")
       setValue(SETTINGS_SECTION_MAIN, "fullscreen", false);
-    else if (value == "desktop")
-      setValue(SETTINGS_SECTION_MAIN, "layout", "desktop");
-    else if (value == "tv")
-      setValue(SETTINGS_SECTION_MAIN, "layout", "tv");
+    else if (value == "desktop" || value == "tv")
+    {
+      setValue(SETTINGS_SECTION_MAIN, "layout", value);
+      setValue(SETTINGS_SECTION_MAIN, "webMode", value);
+    }
     else if (value == "ignore-certificate-errors")
       m_cliIgnoreSSLErrors = true;
   }

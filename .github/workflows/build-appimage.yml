@@ -17,15 +17,15 @@ jobs:
         WORKSPACE: ${{ github.workspace }}
       run: |
         docker build \
-          -t jellyfin-desktop-appimage \
+          -t jellyfin-desktoptv-appimage \
           -f dev/appimage/Dockerfile \
           .
         mkdir -p output
         docker run --rm \
           -v "${WORKSPACE}/output:/host-output" \
-          jellyfin-desktop-appimage
+          jellyfin-desktoptv-appimage
     - name: Archive production artifacts
       uses: actions/upload-artifact@v7
       with:
-        path: ${{ github.workspace }}/output/jellyfin-desktop-*.AppImage
+        path: ${{ github.workspace }}/output/jellyfin-desktoptv-*.AppImage
         archive: false

@@ -1,5 +1,5 @@
 @echo off
-REM Jellyfin Desktop - Windows bundling script
+REM Jellyfin Desktop TV - Windows bundling script
 REM Run build.bat first
 
 setlocal enabledelayedexpansion
@@ -41,6 +41,6 @@ if errorlevel 1 (
 
 echo.
 echo Bundle complete!
-echo Installer: %BUILD_DIR%\jellyfin-desktop-*.exe
-echo Portable:  %BUILD_DIR%\jellyfin-desktop-*.zip
+echo Installer: %BUILD_DIR%\jellyfin-desktoptv-*.exe
+echo Portable:  %BUILD_DIR%\jellyfin-desktoptv-*.zip
 endlocal

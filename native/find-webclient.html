@@ -2,20 +2,38 @@
 <html>
 <head>
     <meta charset="utf-8">
-    <title>Jellyfin</title>
+    <title>Jellyfin Desktop TV</title>
     <link rel="stylesheet" href="find-webclient.css">
 </head>
 <body>
     <div id="container">
-        <img class="logo" src="logo.png">
+        <img class="logo" src="logo.png" alt="Jellyfin">
+        <div class="edition">Desktop TV</div>
+        <section id="discovery" aria-labelledby="nearby-title">
+            <div class="discoveryHeader">
+                <h2 id="nearby-title"></h2>
+                <button type="button" id="refresh">↻</button>
+            </div>
+            <div id="nearby" aria-live="polite"></div>
+        </section>
         <form id="connect-form">
-            <h1 id="title"></h1>
+            <label id="title" for="address"></label>
             <div id="spinner"></div>
-            <input type="text" id="address" autofocus>
-            <div id="status"></div>
+            <div class="addressLine">
+                <input type="text" id="address" spellcheck="false" autocapitalize="none" autofocus>
+                <button type="button" id="keyboard-toggle" aria-label="Keyboard" aria-controls="keyboard" aria-expanded="false" hidden>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+                        <path d="M2 5h20v14H2zm2 2v10h16V7zm1 1h2v2H5zm4 0h2v2H9zm4 0h2v2h-2zm4 0h2v2h-2zM5 11h2v2H5zm4 0h2v2H9zm4 0h2v2h-2zm4 0h2v2h-2zM8 14h8v2H8z" fill-rule="evenodd"/>
+                    </svg>
+                </button>
+            </div>
+            <div id="keyboard" hidden></div>
+            <div id="status" role="status"></div>
             <button id="connect-button" type="submit"></button>
         </form>
     </div>
     <script src="find-webclient.lang.js"></script>
     <script src="find-webclient.js"></script>
+    <script src="serverDiscovery.js"></script>
+    <script src="serverKeyboard.js"></script>
 </html>

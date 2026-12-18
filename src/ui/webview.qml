@@ -9,7 +9,7 @@ import Qt.labs.platform as Labs
 Window
 {
   id: mainWindow
-  title: "Jellyfin Desktop"
+  title: "Jellyfin Desktop TV"
   objectName: "mainWindow"
   width: 1280
   height: 720
@@ -266,13 +266,16 @@ Window
     }
     profile.persistentCookiesPolicy: WebEngineProfile.AllowPersistentCookies
     profile.offTheRecord: false
-    profile.storageName: "JellyfinDesktopStorage"
+    profile.storageName: "JellyfinDesktopTVStorage"
 
     Component.onCompleted:
     {
       console.log("WebEngineView size:", width, "x", height, "backgroundColor:", backgroundColor)
       forceActiveFocus()
       mainWindow.reloadWebClient.connect(reload)
+      components.system.serverPickerRequested.connect(function() {
+        web.url = "qrc:///web-client/extension/find-webclient.html?select"
+      })
 
       // Handle CSP workaround from C++
       components.system.pageContentReady.connect(function(html, finalUrl, hadCSP) {
@@ -456,7 +459,7 @@ Window
   Labs.SystemTrayIcon {
     visible: showSystemTrayIcon
     icon.source: "qrc:/images/icon.png"
-    tooltip: "Jellyfin Desktop"
+    tooltip: "Jellyfin Desktop TV"
 
     onActivated: function(reason) {
       if (reason === Labs.SystemTrayIcon.Context) {

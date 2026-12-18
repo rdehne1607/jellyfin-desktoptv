@@ -14,7 +14,7 @@ const remap = {
 }
 
 class inputPlugin {
-    constructor({ inputManager, playbackManager }) {
+    constructor({ inputManager, playbackManager, globalize }) {
         this.name = 'Input Plugin';
         this.type = 'input';
         this.id = 'inputPlugin';
@@ -22,6 +22,8 @@ class inputPlugin {
         this.durationCheckInterval = null;
         this.positionUpdateInterval = null;
         this.attachedPlayer = null;
+        this.desktopTV = window.jmpInfo.mode === 'tv' && window.DesktopTV
+            ? new window.DesktopTV(inputManager, globalize) : null;
 
         (async () => {
             const api = await window.apiPromise;
@@ -328,6 +330,7 @@ class inputPlugin {
     }
 
     destroy() {
+        this.desktopTV?.destroy();
         if (this.durationCheckInterval) {
             clearInterval(this.durationCheckInterval);
             this.durationCheckInterval = null;

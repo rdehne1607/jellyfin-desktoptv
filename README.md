@@ -1,47 +1,37 @@
-# Jellyfin Desktop
+# Jellyfin Desktop TV
 
-Jellyfin desktop client built with Qt WebEngine and [libmpv](https://github.com/mpv-player/mpv). Supports audio passthrough, hardware decoding, and playback of more formats without transcoding.
+A local fork of [Jellyfin Desktop](https://github.com/jellyfin/jellyfin-desktop) for a TV connected to a PC. Its full-screen start, toolbar, library shelves, focus cues, and playback actions take their cues from [Jellyfin for Android TV](https://github.com/jellyfin/jellyfin-androidtv). It runs on Qt WebEngine and uses the Desktop mpv player.
 
-![Screenshot of Jellyfin Desktop](screenshots/video_player.png)
+## Connecting
 
-## Downloads
-- [Flathub (Linux)](https://flathub.org/apps/details/org.jellyfin.JellyfinDesktop)
+Start the app and choose a server from **Local servers** or enter a URL such as `https://media.example.org/jellyfin`. Use the circular arrow to search again. The picker shows a name and URL for each result. Check the address before signing in. Discovery uses Jellyfin's IPv4 broadcast protocol on UDP port 7359 and requires auto-discovery on the server. If broadcasts are blocked, use the address field.
 
-### Development Builds
-Built from the latest commit on `master`.
+The app remembers the selected server after connecting. To choose another, open the gear on Home and select **Reset Saved Server**. This changes the web client host and leaves the previous server's sign-in intact.
 
-#### macOS
-- [Apple Silicon](https://nightly.link/jellyfin/jellyfin-desktop/workflows/build-macos/master/jellyfin-desktop-arm64.dmg)
+## Controls
 
-#### Windows
-- [x64 Installer](https://nightly.link/jellyfin/jellyfin-desktop/workflows/build-windows/master/jellyfin-desktop-windows-x64-installer.zip)
-- [x64 Portable](https://nightly.link/jellyfin/jellyfin-desktop/workflows/build-windows/master/jellyfin-desktop-windows-x64-portable.zip)
+| Input | Action |
+| --- | --- |
+| Arrow keys or D-pad | Move between items and shelves. Each shelf remembers its focused item. |
+| Up from the first shelf | Go to Search, then move left or right through the toolbar. |
+| Enter or Select | Open the focused item. |
+| Escape or Back | Close the keyboard or settings, return to the first card on Home, or use the current screen's Back action. |
+| Down from an empty address field | Open the on-screen address keyboard. |
 
-#### Linux
-- [AppImage (x86_64)](https://nightly.link/jellyfin/jellyfin-desktop/workflows/build-appimage/master/jellyfin-desktop-x86_64.AppImage)
+Use `--windowed` to run in a window. Use `--desktop` for the original browsing layout. Restore TV defaults with `--tv --fullscreen`. If you previously picked a layout inside Jellyfin Web, set **Display → Layout** to **Auto** for the app default to apply.
 
-## Building
-See [dev/](dev/) for platform-specific build instructions.
+## Development
 
-## File Locations
-Data is stored per-profile in a `profiles/<profile-id>/` subdirectory. The main configuration file is `jellyfin-desktop.conf`. You can also add `mpv.conf` to configure MPV directly.
+Install the dependencies described in [Linux](dev/linux/README.md), [Windows](dev/windows/README.md) or [macOS](dev/macos/README.md). On Linux with Qt 6, libmpv headers, CMake, Ninja and a C++ compiler installed, run
 
-**Windows:**
-- Config: `%LOCALAPPDATA%\Jellyfin Desktop\profiles\<profile-id>\`
-- Cache: `%LOCALAPPDATA%\Jellyfin Desktop\profiles\<profile-id>\`
-- Logs: `%LOCALAPPDATA%\Jellyfin Desktop\profiles\<profile-id>\logs\`
+```sh
+git submodule update --init --recursive
+cmake -S . -B build -G Ninja -DUSE_STATIC_MPVQT=ON -DCMAKE_BUILD_TYPE=Release
+cmake --build build
+ctest --test-dir build --output-on-failure
+build/src/jellyfin-desktoptv
+```
 
-**Linux:**
-- Config: `~/.local/share/jellyfin-desktop/profiles/<profile-id>/`
-- Cache: `~/.cache/jellyfin-desktop/profiles/<profile-id>/`
-- Logs: `~/.local/share/jellyfin-desktop/profiles/<profile-id>/logs/`
+The fork uses its own application ID, settings, cache, web storage and local control socket. Linux profiles live under `~/.local/share/jellyfin-desktoptv/profiles/`. The Windows and macOS app name is `Jellyfin Desktop TV`.
 
-**Linux (Flatpak):**
-- Config: `~/.var/app/org.jellyfin.JellyfinDesktop/data/jellyfin-desktop/profiles/<profile-id>/`
-- Cache: `~/.var/app/org.jellyfin.JellyfinDesktop/cache/jellyfin-desktop/profiles/<profile-id>/`
-- Logs: `~/.var/app/org.jellyfin.JellyfinDesktop/data/jellyfin-desktop/profiles/<profile-id>/logs/`
-
-**macOS:**
-- Config: `~/Library/Application Support/Jellyfin Desktop/profiles/<profile-id>/`
-- Cache: `~/Library/Caches/Jellyfin Desktop/profiles/<profile-id>/`
-- Logs: `~/Library/Logs/Jellyfin Desktop/<profile-id>/`
+The server supplies Jellyfin Web. The TV modifications in `native/desktopTV.js` and `native/desktopTV.css` use the TV home and item views, so the server controls authentication, home-section order, media access, and playback progress. Changes to the web client's markup can require matching selector updates. The native setup page, address keyboard and server picker live in `native/` and are compiled into the app.

@@ -2,6 +2,7 @@
 #define __SYSTEM_COMPONENT_H__
 
 #include "ComponentManager.h"
+#include "ServerDiscovery.h"
 #include <QTimer>
 #include <QElapsedTimer>
 #include <QNetworkReply>
@@ -42,6 +43,8 @@ public:
 
   Q_INVOKABLE void jsLog(int level, QString text);
 
+  Q_INVOKABLE void discoverServers();
+  Q_INVOKABLE void showServerPicker() { emit serverPickerRequested(); }
   Q_INVOKABLE void checkServerConnectivity(QString url);
   Q_INVOKABLE void cancelServerConnectivity();
   Q_SIGNAL void serverConnectivityResult(QString url, bool success, QString result);
@@ -117,6 +120,8 @@ private Q_SLOTS:
   void updateInfoHandler(QNetworkReply* reply);
 
 signals:
+  void serverPickerRequested();
+  void serverDiscoveryFinished(const QVariantList& servers);
   void hostMessage(const QString& message);
   void settingsMessage(const QString& setting, const QString& value);
   void scaleChanged(qreal scale);
@@ -132,6 +137,7 @@ private:
 
   void setReplyTimeout(QNetworkReply* reply, int ms);
 
+  ServerDiscovery m_discovery;
   QNetworkAccessManager* m_networkManager;
   PlatformType m_platformType;
   PlatformArch m_platformArch;

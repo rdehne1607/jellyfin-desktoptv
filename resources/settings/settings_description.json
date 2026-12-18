@@ -21,7 +21,7 @@
     "values": [
       {
         "value": "webMode",
-        "default": "desktop",
+        "default": "tv",
         "hidden": true,
         "possible_values": [
           [ "desktop", "desktop" ],
@@ -30,7 +30,7 @@
       },
       {
         "value": "layout",
-        "default": "desktop",
+        "default": "tv",
         "hidden": true,
         "possible_values": [
           [ "desktop", "desktop" ],
@@ -41,7 +41,7 @@
         "value": "fullscreen",
         "display_name": "Full Screen",
         "help": "Forces the application into fullscreen mode.\nNote: Regular HTML5 fullscreen does still work.",
-        "default": false,
+        "default": true,
         "platforms_excluded": "oe"
       },
       {
@@ -677,7 +677,7 @@
     "values": [
         {
           "value": "systemname",
-          "default": "JellyfinDesktop",
+          "default": "JellyfinDesktopTV",
           "hidden": true,
           "platforms": [ "oe" ]
         },

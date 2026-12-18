@@ -44,12 +44,31 @@ for (const plugin of plugins) {
 }
 
 window.NativeShell = {
+    oauth: { platform: 'desktoptv' },
     openUrl(url, target) {
         window.api.system.openExternalUrl(url);
     },
 
     downloadFile(downloadInfo) {
         window.api.system.openExternalUrl(downloadInfo.url);
+    },
+
+    async findServers() {
+        // Keep discovery out of automatic credential-based reconnects.
+        if (!/^#\/?(selectserver|addserver)\b/i.test(location.hash)
+            && location.protocol !== 'qrc:') return [];
+
+        const { system } = await window.apiPromise;
+        return new Promise(resolve => {
+            const finish = servers => {
+                clearTimeout(timer);
+                system.serverDiscoveryFinished.disconnect(finish);
+                resolve(servers);
+            };
+            const timer = setTimeout(() => finish([]), 3500);
+            system.serverDiscoveryFinished.connect(finish);
+            system.discoverServers();
+        });
     },
 
     openClientSettings() {
@@ -167,7 +186,7 @@ function getDeviceProfile() {
     }
 
     return {
-        'Name': 'Jellyfin Desktop',
+        'Name': 'Jellyfin Desktop TV',
         'MaxStaticBitrate': 1000000000,
         'MusicStreamingTranscodingBitrate': 1280000,
         'TimelineOffsetSeconds': 5,
@@ -347,7 +366,7 @@ window.NativeShell.AppHost = {
     init() {
         return Promise.resolve({
             deviceName: jmpInfo.deviceName,
-            appName: "Jellyfin Desktop",
+            appName: "Jellyfin Desktop TV",
             appVersion: jmpInfo.version
         });
     },
@@ -360,7 +379,7 @@ window.NativeShell.AppHost = {
     getDeviceProfile,
     getSyncProfile: getDeviceProfile,
     appName() {
-        return "Jellyfin Desktop";
+        return "Jellyfin Desktop TV";
     },
     appVersion() {
         return jmpInfo.version;
@@ -375,6 +394,7 @@ window.NativeShell.AppHost = {
 
 async function showSettingsModal() {
     await initCompleted;
+    const opener = document.activeElement;
 
     const tooltipCSS = `
         .tooltip {
@@ -411,11 +431,20 @@ async function showSettingsModal() {
     document.head.appendChild(style)
 
     const modalContainer = document.createElement("div");
-    modalContainer.className = "dialogContainer";
+    modalContainer.className = "dialogContainer desktopTVDialog";
+    function dismiss() {
+        modalContainer.remove();
+        style.remove();
+        for (const handlers of [jmpInfo.settingsDescriptionsUpdate, jmpInfo.settingsUpdate]) {
+            const index = handlers.indexOf(onSectionUpdate);
+            if (index >= 0) handlers.splice(index, 1);
+        }
+        opener?.focus();
+    }
     modalContainer.style.backgroundColor = "rgba(0,0,0,0.5)";
     modalContainer.addEventListener("click", e => {
         if (e.target == modalContainer) {
-            modalContainer.remove();
+            dismiss();
         }
     });
     document.body.appendChild(modalContainer);
@@ -585,8 +614,9 @@ async function showSettingsModal() {
         resetSavedServer.style.marginRight = "auto";
         resetSavedServer.style.maxWidth = "50%";
         resetSavedServer.addEventListener("click", async () => {
-            window.jmpInfo.settings.main.userWebClient = '';
-            window.location.href = jmpInfo.scriptPath + "/find-webclient.html";
+            window.api.settings.setValue("main", "userWebClient", "", () => {
+                window.api.system.showServerPicker();
+            });
         });
         group.appendChild(resetSavedServer);
     }
@@ -598,10 +628,9 @@ async function showSettingsModal() {
     const close = document.createElement("button");
     close.className = "raised button-cancel block btnCancel formDialogFooterItem emby-button";
     close.textContent = "Close"
-    close.addEventListener("click", () => {
-        modalContainer.remove();
-    });
+    close.addEventListener("click", dismiss);
     closeContainer.appendChild(close);
+    close.focus();
 }
 
 let lastFullscreenState = window.jmpInfo.settings.main.fullscreen;
